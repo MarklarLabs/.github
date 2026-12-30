@@ -33,7 +33,7 @@ Named after the PowerPC-era skunkworks effort that first brought Mac OS X onto g
 
 ### Compiler Upstream & Cross-Account Topology
 
-Both `MarklarLabs/NativeMetal-AMD` and `MarklarLabs/NativeMetal-Intel` consume the backend-neutral C++20 `MTLB`, bitcode, and `AIR → NIR` frontend maintained at **`InSnh-Gd/NativeMetal`**, forked under `BSD-2-Clause-Patent` from [UniXNU/NativeMetal](https://github.com/UniXNU/NativeMetal).
+`MarklarLabs/NativeMetal-AMD` and `MarklarLabs/NativeMetal-Intel` share the hardware-agnostic `MTLB` / Bitcode / `AIR → NIR` frontend at **`InSnh-Gd/NativeMetal`** (forked from [UniXNU/NativeMetal](https://github.com/UniXNU/NativeMetal) under `BSD-2-Clause-Patent`).
 
 ## Clean-Room & Hardware Safety Principles
 
@@ -70,7 +70,7 @@ Read the full rules in [`CHARTER.md`](../CHARTER.md).
 
 ### 编译器前端上游与拓扑
 
-`MarklarLabs/NativeMetal-AMD` 与 `MarklarLabs/NativeMetal-Intel` 共同消费位于 **`InSnh-Gd/NativeMetal`** 的硬件无关 C++20 `MTLB` / Bitcode / `AIR → NIR` 通用前端（基于 `BSD-2-Clause-Patent` 许可衍生自 [UniXNU/NativeMetal](https://github.com/UniXNU/NativeMetal)）。
+`MarklarLabs/NativeMetal-AMD` 与 `MarklarLabs/NativeMetal-Intel` 共用 **`InSnh-Gd/NativeMetal`** 中的硬件无关 `MTLB` / Bitcode / `AIR → NIR` 通用前端（Fork 自 [UniXNU/NativeMetal](https://github.com/UniXNU/NativeMetal)，采用 `BSD-2-Clause-Patent` 许可）。
 
 ### 洁净室与硬件安全准则
 
