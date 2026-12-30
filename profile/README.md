@@ -35,13 +35,7 @@ Named after the PowerPC-era skunkworks effort that first brought Mac OS X onto g
 
 `MarklarLabs/NativeMetal-AMD` and `MarklarLabs/NativeMetal-Intel` share the hardware-agnostic `MTLB` / Bitcode / `AIR → NIR` frontend at **`InSnh-Gd/NativeMetal`** (forked from [UniXNU/NativeMetal](https://github.com/UniXNU/NativeMetal) under `BSD-2-Clause-Patent`).
 
-## Clean-Room & Hardware Safety Principles
-
-- **Strict Clean-Room & License Boundaries**: Zero decompiler output, zero leaked or unpublished proprietary source, and strict isolation from `GPL-3.0`, `APSL-2.0`, and non-commercial trees. GPU microcode is never committed as raw blobs in git history and is fetched from official `linux-firmware` manifests verified by SHA-256.
-- **Host Isolation & Bare-Metal Escape Hatches**: Linux Ring-0 development runs inside isolated `qemu-kvm` testbeds without patching host kernels. Bare-metal macOS BootKC drivers ship read-only `-probe` modes, NVRAM-clean boot watchdogs, and standalone OpenCore `.efi` recovery tools.
-- **Namespace Hygiene**: Host-side daemons, tools, and scrubbed diagnostic bundles use the `dev.marklarlabs.*` reverse-DNS namespace, while Darwin guest and kernel layers preserve native Apple class conventions.
-
-Read the full rules in [`CHARTER.md`](../CHARTER.md).
+Read the full engineering and clean-room rules in [`CHARTER.md`](../CHARTER.md).
 
 ---
 
@@ -72,10 +66,4 @@ Read the full rules in [`CHARTER.md`](../CHARTER.md).
 
 `MarklarLabs/NativeMetal-AMD` 与 `MarklarLabs/NativeMetal-Intel` 共用 **`InSnh-Gd/NativeMetal`** 中的硬件无关 `MTLB` / Bitcode / `AIR → NIR` 通用前端（Fork 自 [UniXNU/NativeMetal](https://github.com/UniXNU/NativeMetal)，采用 `BSD-2-Clause-Patent` 许可）。
 
-### 洁净室与硬件安全准则
-
-- **洁净室与许可证隔离**：严禁任何反编译伪代码、未公开私有头文件或泄露源码进入公开平台；严格隔离 `GPL-3.0`、`APSL-2.0` 及非商业限制代码。GPU 微码绝不以裸二进制入库，统一在构建期按 SHA-256 锁定拉取并校验官方 `linux-firmware`。
-- **宿主机隔离与裸机逃生机制**：Linux 内核模块回归在隔离的 `qemu-kvm` 环境中执行，零宿主内核补丁侵入；所有物理机 macOS BootKC 驱动均内置只读 `-probe` 探测模式、不污染正常 NVRAM 的启动看门狗以及独立 OpenCore `.efi` 恢复工具。
-- **命名空间边界**：仅宿主侧守护进程、工具链与脱敏诊断包使用 `dev.marklarlabs.*` 前缀；Darwin 客户机与内核层严格保持苹果原生类名约定。
-
-完整规范请参阅 [`CHARTER.md`](../CHARTER.md)。
+完整工程与洁净室规范见 [`CHARTER.md`](../CHARTER.md)。
